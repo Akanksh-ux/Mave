@@ -1,0 +1,233 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-body: 'Inter', sans-serif;
+  --font-display: 'Instrument Serif', serif;
+
+  --color-bg: hsl(var(--bg));
+  --color-surface: hsl(var(--surface));
+  --color-text-primary: hsl(var(--text));
+  --color-muted: hsl(var(--muted));
+  --color-stroke: hsl(var(--stroke));
+  --color-accent: hsl(var(--accent));
+
+  --animate-scroll-down: scroll-down 2s infinite;
+  --animate-gradient-shift: gradient-shift 8s ease infinite;
+  --animate-widget-float: widget-float 6s ease-in-out infinite;
+  --animate-card-hover: card-hover 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-ai-pulse: ai-pulse 2s infinite ease-in-out;
+  --animate-dashboard-glow: dashboard-glow 4s infinite ease-in-out;
+}
+
+:root {
+  --bg: 0 0% 4%;
+  --surface: 0 0% 8%;
+  --text: 0 0% 96%;
+  --muted: 0 0% 53%;
+  --stroke: 0 0% 12%;
+  --accent: 0 0% 96%;
+}
+
+body {
+  background-color: hsl(var(--bg));
+  color: hsl(var(--text));
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom CSS Gradients & borders */
+.accent-gradient {
+  background: linear-gradient(90deg, #89AACC 0%, #4E85BF 100%);
+}
+
+.gradient-border-box {
+  position: relative;
+  border-radius: inherit;
+  background: hsl(var(--surface));
+}
+
+.gradient-border-box::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #89AACC, #4E85BF, #89AACC);
+  background-size: 200% auto;
+  z-index: -1;
+  animation: gradient-shift 6s linear infinite;
+  transition: opacity 0.3s;
+}
+
+/* Custom CSS Animations */
+
+@keyframes scroll-down {
+  0% {
+    transform: translateY(0) scaleY(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(8px) scaleY(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scaleY(1);
+    opacity: 0.3;
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes widget-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes card-hover {
+  0% {
+    transform: translateY(0) scale(1);
+    border-color: hsl(var(--stroke));
+  }
+  100% {
+    transform: translateY(-4px) scale(1.01);
+    border-color: rgba(137, 170, 204, 0.25);
+    box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.8);
+  }
+}
+
+@keyframes ai-pulse {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(137, 170, 204, 0.15);
+    opacity: 0.8;
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(78, 133, 191, 0.35);
+    opacity: 1;
+  }
+}
+
+@keyframes dashboard-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 20px rgba(137, 170, 204, 0.03));
+  }
+  50% {
+    filter: drop-shadow(0 0 45px rgba(78, 133, 191, 0.08));
+  }
+}
+
+@keyframes number-count {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--bg));
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Animation utilities */
+.animate-scroll-down {
+  animation: scroll-down 2s infinite;
+}
+
+.animate-gradient-shift {
+  animation: gradient-shift 8s ease infinite;
+  background-size: 200% 200%;
+}
+
+.animate-widget-float {
+  animation: widget-float 6s ease-in-out infinite;
+}
+
+.animate-ai-pulse {
+  animation: ai-pulse 2s infinite ease-in-out;
+}
+
+.animate-dashboard-glow {
+  animation: dashboard-glow 5s infinite ease-in-out;
+}
+
+/* Dynamic glow overlays on hover */
+.cursor-glow-card {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s, background-color 0.3s;
+}
+
+.cursor-glow-card:hover {
+  border-color: rgba(137, 170, 204, 0.2);
+  background-color: rgba(255, 255, 255, 0.01);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4E85BF;
+  border-radius: 4px;
+  border: 2px solid #09090b;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #89AACC;
+  box-shadow: 0 0 8px rgba(137, 170, 204, 0.4);
+}
+
+/* Firefox scrollbar compatibility */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #4E85BF #09090b;
+}
